@@ -101,10 +101,28 @@
     if (!f || f.src !== p.foto) { f = fotos[p.id] = new Image(); f.onload = pedir; f.src = p.foto; }
     return f.complete && f.naturalWidth ? f : null;
   }
+  // Por parte de papá («P») o de mamá («M»), y en los primos también si son hijos de un tío o de una tía («Ph», «Pm», «Mh»,
+  // «Mm»): en chino, coreano, hindi… los abuelos, los tíos y los primos se llaman distinto según eso. Las claves
+  // «abuelo_h_M», «tio_m_P», «primo_h_Ph»… son opcionales en los textos de cada idioma.
+  function lado(p) {
+    var i = E.abuelos.indexOf(p);
+    if (i >= 0) return [i < 2 ? "P" : "M"];
+    var r = [];
+    [["P", E.tiosP], ["M", E.tiosM]].forEach(function (x) {
+      x[1].forEach(function (t) {
+        if (t === p) r = [x[0]];
+        else if (t.hijos.indexOf(p) >= 0) r = [x[0] + (t.sexo === "m" ? "m" : "h"), x[0]];
+      });
+    });
+    return r;
+  }
   function etiqueta(p) {
     var k = { yo: "yo", papa: "papa", mama: "mama" }[p.tipo];
     if (k) return T.et[k];
-    return T.et[p.tipo + (p.sexo === "m" ? "_m" : "_h")];
+    k = p.tipo + (p.sexo === "m" ? "_m" : "_h");
+    var l = lado(p);
+    for (var i = 0; i < l.length; i++) if (T.et[k + "_" + l[i]]) return T.et[k + "_" + l[i]];
+    return T.et[k];
   }
   function dibujar(ctx, k) {
     var st = ESTILOS[E.estilo] || ESTILOS.jardin, L = colocar(), r = L.r, S = L.S;

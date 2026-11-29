@@ -7,7 +7,7 @@
 <meta name="google-site-verification" content="LtQg0fvjUXgizOinJK4Hik2dmF4LWCQD9LK6uzXXBSo">
 <meta name="google-site-verification" content="g2fUW4EIGbSvkNhzoY03BsG8gzKO_woWByR-SqJkXzU">
 <meta name="p:domain_verify" content="f80c51e2879aed486688739866abf216">
-<meta name="description" content="Ramo is an easy family tree maker for Android and Windows: build your tree with photos, share it as a PDF and print it as a framed poster. In English, Spanish, French, Italian, German and Portuguese.">
+<meta name="description" content="Ramo is an easy family tree maker for Android and Windows: build your tree with photos, share it as a PDF and print it as a framed poster. In English, Spanish, French, German, Japanese, Chinese, Arabic and 11 more languages.">
 <link rel="canonical" href="https://ramotree.com/">
 <link rel="alternate" hreflang="en" href="https://ramotree.com/en/">
 <link rel="alternate" hreflang="es" href="https://ramotree.com/es/">
@@ -16,25 +16,43 @@
 <link rel="alternate" hreflang="de" href="https://ramotree.com/de/">
 <link rel="alternate" hreflang="pt-BR" href="https://ramotree.com/pt/">
 <link rel="alternate" hreflang="pt" href="https://ramotree.com/pt/">
+<link rel="alternate" hreflang="pl" href="https://ramotree.com/pl/">
+<link rel="alternate" hreflang="tr" href="https://ramotree.com/tr/">
+<link rel="alternate" hreflang="id" href="https://ramotree.com/id/">
+<link rel="alternate" hreflang="vi" href="https://ramotree.com/vi/">
+<link rel="alternate" hreflang="ru" href="https://ramotree.com/ru/">
+<link rel="alternate" hreflang="ar" href="https://ramotree.com/ar/">
+<link rel="alternate" hreflang="hi" href="https://ramotree.com/hi/">
+<link rel="alternate" hreflang="th" href="https://ramotree.com/th/">
+<link rel="alternate" hreflang="ja" href="https://ramotree.com/ja/">
+<link rel="alternate" hreflang="ko" href="https://ramotree.com/ko/">
+<link rel="alternate" hreflang="zh-Hans" href="https://ramotree.com/zh-hans/">
+<link rel="alternate" hreflang="zh-CN" href="https://ramotree.com/zh-hans/">
+<link rel="alternate" hreflang="zh-SG" href="https://ramotree.com/zh-hans/">
+<link rel="alternate" hreflang="zh-Hant" href="https://ramotree.com/zh-hant/">
+<link rel="alternate" hreflang="zh-TW" href="https://ramotree.com/zh-hant/">
+<link rel="alternate" hreflang="zh-HK" href="https://ramotree.com/zh-hant/">
 <link rel="alternate" hreflang="x-default" href="https://ramotree.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ramo">
 <meta property="og:title" content="Ramo – Easy Family Tree app for Android and Windows">
-<meta property="og:description" content="Ramo is an easy family tree maker for Android and Windows: build your tree with photos, share it as a PDF and print it as a framed poster. In English, Spanish, French, Italian, German and Portuguese.">
+<meta property="og:description" content="Ramo is an easy family tree maker for Android and Windows: build your tree with photos, share it as a PDF and print it as a framed poster. In English, Spanish, French, German, Japanese, Chinese, Arabic and 11 more languages.">
 <meta property="og:url" content="https://ramotree.com/">
 <meta property="og:image" content="https://ramotree.com/img/en/compartir.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f4ede1">
 <script>
 (function () {
-  var idiomas = ["en", "es", "fr", "it", "de", "pt"];
+  var idiomas = ["en", "es", "fr", "it", "de", "pt", "pl", "tr", "id", "vi", "ru", "ar", "hi", "th", "ja", "ko", "zh-hans", "zh-hant"];
   var h = location.hash.slice(1), g = null;
   try { g = localStorage.getItem("ramo-idioma"); } catch (e) {}
   var l = idiomas.indexOf(h) >= 0 ? h : idiomas.indexOf(g) >= 0 ? g : null;
   if (!l) {
     var n = navigator.languages || [navigator.language || ""];
     for (var i = 0; i < n.length; i++) {
-      var c = (n[i] || "").slice(0, 2).toLowerCase();
+      var x = (n[i] || "").toLowerCase(), c = x.slice(0, 2);
+      if (c === "zh") c = /hant|-tw|-hk|-mo/.test(x) ? "zh-hant" : "zh-hans";
+      if (c === "in") c = "id";
       if (idiomas.indexOf(c) >= 0) { if (c !== "en") l = c; break; }
     }
   }
@@ -44,7 +62,7 @@
 <link rel="icon" href="img/icono-64.png" sizes="64x64">
 <link rel="apple-touch-icon" href="img/icono-192.png">
 <link rel="preload" href="fuentes/titulos.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css?v=5a5f063d">
+<link rel="stylesheet" href="estilo.css?v=c83a5abe">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "name": "Ramo", "alternateName": ["Ramo Tree", "ramotree.com"], "url": "https://ramotree.com/"}, {"@context": "https://schema.org", "@type": "Organization", "@id": "https://ramotree.com/#ramo", "name": "Ramo", "url": "https://ramotree.com/", "logo": "https://ramotree.com/img/icono-512.png", "sameAs": ["https://play.google.com/store/apps/details?id=com.thenend.arbolgenealogico", "https://apps.microsoft.com/detail/9MXWCM12VJMQ", "https://www.pinterest.com/ramotreeapp/"]}]</script>
 </head>
 <body>
@@ -72,7 +90,7 @@
 <section class="puntos"><div><b>Easy</b><span>Start with yourself and add your family by tapping the cards. Ramo arranges the tree for you.</span></div><div><b>Made to share</b><span>As a PDF or an image, or the tree itself so each relative can fill in their branch.</span></div><div><b>Made to print</b><span>On several sheets or as one poster: 11×14, 16×20, 18×24 in, or 50×70 cm.</span></div><div><b>Yours</b><span>Everything stays on your phone. No sign-up, no ads, works offline.</span></div></section>
 <section class="guias" id="idiomas">
   <h2>Ramo in your language</h2>
-  <p>The app and this website are in six languages. Choose yours to see the app and the free guides: how to make a family tree, a printable template, a cousin calculator and more.</p>
+  <p>The app and this website are in 18 languages. Choose yours to see the app and the free guides: how to make a family tree, a printable template, a cousin calculator and more.</p>
   <div class="raiz-idiomas"><div class="idioma-col" lang="en">
   <a class="idioma-nombre" href="en/" hreflang="en" data-idioma="en"><b>English</b><span>Easy family tree app for Android and Windows.</span></a>
   <ul><li><a href="en/print-family-tree/" hreflang="en" data-idioma="en">Printing a large tree</a></li><li><a href="en/family-tree-christmas-gift/" hreflang="en" data-idioma="en">A family tree for Christmas</a></li><li><a href="en/cousin-calculator/" hreflang="en" data-idioma="en">Cousin calculator</a></li><li><a href="en/how-to-make-a-family-tree/" hreflang="en" data-idioma="en">How to make a family tree</a></li><li><a href="en/family-tree-for-kids/" hreflang="en" data-idioma="en">Family tree for kids</a></li><li><a href="en/family-tree-maker/" hreflang="en" data-idioma="en">Family tree maker</a></li></ul>
@@ -91,6 +109,42 @@
 </div><div class="idioma-col" lang="pt-BR">
   <a class="idioma-nombre" href="pt/" hreflang="pt" data-idioma="pt"><b>Português</b><span>Árvore genealógica fácil para Android e Windows.</span></a>
   <ul><li><a href="pt/imprimir-arvore-genealogica/" hreflang="pt" data-idioma="pt">Imprimir a árvore em tamanho grande</a></li><li><a href="pt/arvore-genealogica-presente-natal/" hreflang="pt" data-idioma="pt">Presentear a árvore no Natal</a></li><li><a href="pt/calculadora-de-parentesco/" hreflang="pt" data-idioma="pt">Calculadora de parentesco</a></li><li><a href="pt/como-fazer-arvore-genealogica/" hreflang="pt" data-idioma="pt">Como fazer uma árvore genealógica</a></li><li><a href="pt/arvore-genealogica-para-criancas/" hreflang="pt" data-idioma="pt">Árvore genealógica para crianças</a></li><li><a href="pt/criar-arvore-genealogica-online/" hreflang="pt" data-idioma="pt">Crie sua árvore genealógica</a></li></ul>
+</div><div class="idioma-col" lang="pl">
+  <a class="idioma-nombre" href="pl/" hreflang="pl" data-idioma="pl"><b>Polski</b><span>Łatwa aplikacja do drzewa genealogicznego na Androida i Windows.</span></a>
+  <ul><li><a href="pl/drukowanie-drzewa-genealogicznego/" hreflang="pl" data-idioma="pl">Drukowanie dużego drzewa</a></li><li><a href="pl/drzewo-genealogiczne-na-prezent/" hreflang="pl" data-idioma="pl">Drzewo genealogiczne na prezent</a></li><li><a href="pl/kalkulator-pokrewienstwa/" hreflang="pl" data-idioma="pl">Kalkulator pokrewieństwa</a></li><li><a href="pl/jak-zrobic-drzewo-genealogiczne/" hreflang="pl" data-idioma="pl">Jak zrobić drzewo genealogiczne</a></li><li><a href="pl/drzewo-genealogiczne-dla-dzieci/" hreflang="pl" data-idioma="pl">Drzewo genealogiczne dla dzieci</a></li><li><a href="pl/drzewo-genealogiczne-online/" hreflang="pl" data-idioma="pl">Kreator drzewa genealogicznego</a></li></ul>
+</div><div class="idioma-col" lang="tr">
+  <a class="idioma-nombre" href="tr/" hreflang="tr" data-idioma="tr"><b>Türkçe</b><span>Android ve Windows için kolay soy ağacı uygulaması.</span></a>
+  <ul><li><a href="tr/soy-agaci-yazdirma/" hreflang="tr" data-idioma="tr">Büyük soy ağacı yazdırma</a></li><li><a href="tr/hediye-soy-agaci/" hreflang="tr" data-idioma="tr">Hediye soy ağacı</a></li><li><a href="tr/akrabalik-hesaplama/" hreflang="tr" data-idioma="tr">Akrabalık hesaplama</a></li><li><a href="tr/soy-agaci-nasil-yapilir/" hreflang="tr" data-idioma="tr">Soy ağacı nasıl yapılır</a></li><li><a href="tr/cocuklar-icin-soy-agaci/" hreflang="tr" data-idioma="tr">Çocuklar için soy ağacı</a></li><li><a href="tr/online-soy-agaci-olustur/" hreflang="tr" data-idioma="tr">Soy ağacı oluşturucu</a></li></ul>
+</div><div class="idioma-col" lang="id">
+  <a class="idioma-nombre" href="id/" hreflang="id" data-idioma="id"><b>Bahasa Indonesia</b><span>Aplikasi pohon keluarga yang mudah untuk Android dan Windows.</span></a>
+  <ul><li><a href="id/cetak-pohon-keluarga/" hreflang="id" data-idioma="id">Mencetak pohon besar</a></li><li><a href="id/hadiah-pohon-keluarga/" hreflang="id" data-idioma="id">Pohon keluarga untuk hadiah</a></li><li><a href="id/kalkulator-hubungan-keluarga/" hreflang="id" data-idioma="id">Kalkulator hubungan keluarga</a></li><li><a href="id/cara-membuat-pohon-keluarga/" hreflang="id" data-idioma="id">Cara membuat pohon keluarga</a></li><li><a href="id/pohon-keluarga-untuk-anak/" hreflang="id" data-idioma="id">Pohon keluarga untuk anak</a></li><li><a href="id/membuat-pohon-keluarga-online/" hreflang="id" data-idioma="id">Pembuat pohon keluarga</a></li></ul>
+</div><div class="idioma-col" lang="vi">
+  <a class="idioma-nombre" href="vi/" hreflang="vi" data-idioma="vi"><b>Tiếng Việt</b><span>Ứng dụng cây gia phả dễ dùng cho Android và Windows.</span></a>
+  <ul><li><a href="vi/in-cay-gia-pha/" hreflang="vi" data-idioma="vi">In cây gia phả khổ lớn</a></li><li><a href="vi/qua-tang-cay-gia-pha/" hreflang="vi" data-idioma="vi">Cây gia phả làm quà tặng</a></li><li><a href="vi/tinh-quan-he-ho-hang/" hreflang="vi" data-idioma="vi">Cách gọi họ hàng</a></li><li><a href="vi/cach-lam-cay-gia-pha/" hreflang="vi" data-idioma="vi">Cách làm cây gia phả</a></li><li><a href="vi/cay-gia-pha-cho-tre-em/" hreflang="vi" data-idioma="vi">Cây gia phả cho trẻ em</a></li><li><a href="vi/tao-cay-gia-pha-online/" hreflang="vi" data-idioma="vi">Công cụ tạo cây gia phả</a></li></ul>
+</div><div class="idioma-col" lang="ru">
+  <a class="idioma-nombre" href="ru/" hreflang="ru" data-idioma="ru"><b>Русский</b><span>Простое приложение для генеалогического древа на Android и Windows.</span></a>
+  <ul><li><a href="ru/raspechatat-genealogicheskoe-drevo/" hreflang="ru" data-idioma="ru">Печать большого древа</a></li><li><a href="ru/genealogicheskoe-drevo-v-podarok/" hreflang="ru" data-idioma="ru">Генеалогическое древо в подарок</a></li><li><a href="ru/kalkulyator-rodstva/" hreflang="ru" data-idioma="ru">Калькулятор родства</a></li><li><a href="ru/kak-sostavit-genealogicheskoe-drevo/" hreflang="ru" data-idioma="ru">Как составить генеалогическое древо</a></li><li><a href="ru/genealogicheskoe-drevo-dlya-detey/" hreflang="ru" data-idioma="ru">Генеалогическое древо для детей</a></li><li><a href="ru/sozdat-genealogicheskoe-drevo-onlayn/" hreflang="ru" data-idioma="ru">Конструктор генеалогического древа</a></li></ul>
+</div><div class="idioma-col" lang="ar" dir="rtl">
+  <a class="idioma-nombre" href="ar/" hreflang="ar" data-idioma="ar"><b>العربية</b><span>تطبيق سهل لشجرة العائلة على Android وWindows.</span></a>
+  <ul><li><a href="ar/print-family-tree/" hreflang="ar" data-idioma="ar">طباعة شجرة كبيرة</a></li><li><a href="ar/family-tree-gift/" hreflang="ar" data-idioma="ar">شجرة العائلة هدية</a></li><li><a href="ar/relationship-calculator/" hreflang="ar" data-idioma="ar">حاسبة صلة القرابة</a></li><li><a href="ar/how-to-make-a-family-tree/" hreflang="ar" data-idioma="ar">كيف تصنع شجرة العائلة</a></li><li><a href="ar/family-tree-for-kids/" hreflang="ar" data-idioma="ar">شجرة العائلة للأطفال</a></li><li><a href="ar/family-tree-maker/" hreflang="ar" data-idioma="ar">أداة إنشاء الشجرة</a></li></ul>
+</div><div class="idioma-col" lang="hi">
+  <a class="idioma-nombre" href="hi/" hreflang="hi" data-idioma="hi"><b>हिन्दी</b><span>Android और Windows के लिए आसान वंश वृक्ष (फ़ैमिली ट्री) ऐप।</span></a>
+  <ul><li><a href="hi/print-family-tree/" hreflang="hi" data-idioma="hi">बड़ा वंश वृक्ष प्रिंट करना</a></li><li><a href="hi/family-tree-gift/" hreflang="hi" data-idioma="hi">तोहफ़े में वंश वृक्ष</a></li><li><a href="hi/relationship-calculator/" hreflang="hi" data-idioma="hi">रिश्ते का कैलकुलेटर</a></li><li><a href="hi/how-to-make-a-family-tree/" hreflang="hi" data-idioma="hi">वंश वृक्ष कैसे बनाएँ</a></li><li><a href="hi/family-tree-for-kids/" hreflang="hi" data-idioma="hi">बच्चों के लिए वंश वृक्ष</a></li><li><a href="hi/family-tree-maker/" hreflang="hi" data-idioma="hi">फ़ैमिली ट्री मेकर</a></li></ul>
+</div><div class="idioma-col" lang="th">
+  <a class="idioma-nombre" href="th/" hreflang="th" data-idioma="th"><b>ไทย</b><span>แอปแผนผังครอบครัวที่ใช้ง่าย สำหรับ Android และ Windows</span></a>
+  <ul><li><a href="th/print-family-tree/" hreflang="th" data-idioma="th">พิมพ์แผนผังขนาดใหญ่</a></li><li><a href="th/family-tree-gift/" hreflang="th" data-idioma="th">แผนผังครอบครัวเป็นของขวัญ</a></li><li><a href="th/relationship-calculator/" hreflang="th" data-idioma="th">เครื่องคำนวณความเป็นญาติ</a></li><li><a href="th/how-to-make-a-family-tree/" hreflang="th" data-idioma="th">วิธีทำแผนผังครอบครัว</a></li><li><a href="th/family-tree-for-kids/" hreflang="th" data-idioma="th">แผนผังครอบครัวสำหรับเด็ก</a></li><li><a href="th/family-tree-maker/" hreflang="th" data-idioma="th">เครื่องมือสร้างแผนผังครอบครัว</a></li></ul>
+</div><div class="idioma-col" lang="ja">
+  <a class="idioma-nombre" href="ja/" hreflang="ja" data-idioma="ja"><b>日本語</b><span>Android と Windows のかんたん家系図アプリ。</span></a>
+  <ul><li><a href="ja/print-family-tree/" hreflang="ja" data-idioma="ja">家系図を大きく印刷</a></li><li><a href="ja/family-tree-gift/" hreflang="ja" data-idioma="ja">家系図を贈る</a></li><li><a href="ja/relationship-calculator/" hreflang="ja" data-idioma="ja">続柄の計算</a></li><li><a href="ja/how-to-make-a-family-tree/" hreflang="ja" data-idioma="ja">家系図の作り方</a></li><li><a href="ja/family-tree-for-kids/" hreflang="ja" data-idioma="ja">子ども向けの家系図</a></li><li><a href="ja/family-tree-maker/" hreflang="ja" data-idioma="ja">家系図メーカー</a></li></ul>
+</div><div class="idioma-col" lang="ko">
+  <a class="idioma-nombre" href="ko/" hreflang="ko" data-idioma="ko"><b>한국어</b><span>Android와 Windows용 쉬운 가계도 앱.</span></a>
+  <ul><li><a href="ko/print-family-tree/" hreflang="ko" data-idioma="ko">가계도 크게 인쇄하기</a></li><li><a href="ko/family-tree-gift/" hreflang="ko" data-idioma="ko">가계도 선물</a></li><li><a href="ko/relationship-calculator/" hreflang="ko" data-idioma="ko">촌수 계산기</a></li><li><a href="ko/how-to-make-a-family-tree/" hreflang="ko" data-idioma="ko">가계도 만드는 법</a></li><li><a href="ko/family-tree-for-kids/" hreflang="ko" data-idioma="ko">어린이 가계도</a></li><li><a href="ko/family-tree-maker/" hreflang="ko" data-idioma="ko">가계도 만들기</a></li></ul>
+</div><div class="idioma-col" lang="zh-Hans">
+  <a class="idioma-nombre" href="zh-hans/" hreflang="zh-hans" data-idioma="zh-hans"><b>简体中文</b><span>适用于 Android 和 Windows 的简单家谱应用。</span></a>
+  <ul><li><a href="zh-hans/print-family-tree/" hreflang="zh-hans" data-idioma="zh-hans">打印大幅家谱</a></li><li><a href="zh-hans/family-tree-gift/" hreflang="zh-hans" data-idioma="zh-hans">把家谱当作礼物</a></li><li><a href="zh-hans/relationship-calculator/" hreflang="zh-hans" data-idioma="zh-hans">亲戚称呼计算器</a></li><li><a href="zh-hans/how-to-make-a-family-tree/" hreflang="zh-hans" data-idioma="zh-hans">怎样做家谱</a></li><li><a href="zh-hans/family-tree-for-kids/" hreflang="zh-hans" data-idioma="zh-hans">儿童家谱</a></li><li><a href="zh-hans/family-tree-maker/" hreflang="zh-hans" data-idioma="zh-hans">家谱制作器</a></li></ul>
+</div><div class="idioma-col" lang="zh-Hant">
+  <a class="idioma-nombre" href="zh-hant/" hreflang="zh-hant" data-idioma="zh-hant"><b>繁體中文</b><span>適用於 Android 和 Windows 的簡單家譜 App。</span></a>
+  <ul><li><a href="zh-hant/print-family-tree/" hreflang="zh-hant" data-idioma="zh-hant">列印大幅家譜</a></li><li><a href="zh-hant/family-tree-gift/" hreflang="zh-hant" data-idioma="zh-hant">把家譜當作禮物</a></li><li><a href="zh-hant/relationship-calculator/" hreflang="zh-hant" data-idioma="zh-hant">親戚稱呼計算器</a></li><li><a href="zh-hant/how-to-make-a-family-tree/" hreflang="zh-hant" data-idioma="zh-hant">怎樣做家譜</a></li><li><a href="zh-hant/family-tree-for-kids/" hreflang="zh-hant" data-idioma="zh-hant">兒童家譜</a></li><li><a href="zh-hant/family-tree-maker/" hreflang="zh-hant" data-idioma="zh-hant">家譜製作器</a></li></ul>
 </div></div>
 </section>
 </main>

@@ -51,6 +51,9 @@ main { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
 .tienda.play { background: var(--acento); }
 .tiendas.grande .tienda { padding: 11px 20px 11px 15px; font-size: 21px; }
 .tienda:hover { filter: brightness(1.1); }
+/* en un PC con Windows, la Microsoft Store primero y en color */
+.pc .tiendas .store { order: -1; background: var(--acento); }
+.pc .tiendas .play { background: var(--tinta); }
 
 /* portada */
 .portada { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; padding: 48px 0 24px; }
@@ -252,6 +255,10 @@ figcaption { font-size: 15px; color: var(--suave); margin-top: 10px; text-align:
 .pie .idiomas-pie { text-align: center; }
 /* preguntas al final de cada guía */
 .articulo .preguntas { padding: 32px 0 8px; }
+/* respuestas cortas arriba de una guía */
+.respuestas { background: var(--papel); border: 1px solid var(--linea); border-radius: 14px; padding: 6px 20px; margin: 18px 0 8px; max-width: 860px; }
+.respuestas dt { font-weight: 650; margin-top: 12px; }
+.respuestas dd { margin: 2px 0 10px; color: var(--suave); }
 @media (max-width: 860px) { .raiz-idiomas { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .raiz-idiomas { grid-template-columns: 1fr; } }
 /* árabe (de derecha a izquierda): sin espaciado entre letras, que las separa; el móvil de la portada, a la derecha */
